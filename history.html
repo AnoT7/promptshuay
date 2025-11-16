@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <title>ประวัติการทำรายการ</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link
+  href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Noto+Sans+Thai:wght@300;400;500;700&display=swap"
+  rel="stylesheet"
+/>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body class="history-body">
+    <div class="app">
+
+      <header class="history-header">
+  <h1>ประวัติการทำรายการ</h1>
+</header>
+
+      <main class="history-content">
+        <section id="historyContainer"></section>
+         
+      </main>
+    </div>
+
+   
+    <nav class="bottom-nav">
+      <span class="nav-divider"></span>
+
+      <button class="nav-item" data-tab="settings">
+        <img src="assets/image2.png" alt="ตั้งค่า" />
+        <span>ตั้งค่า</span>
+      </button>
+
+      <span class="nav-divider"></span>
+
+      <button class="nav-item" data-tab="home">
+        <img src="assets/image4.png" alt="หน้าหลัก" />
+        <span>หน้าหลัก</span>
+      </button>
+
+      <span class="nav-divider"></span>
+
+      <button class="nav-item active" data-tab="history">
+        <img src="assets/image5.png" alt="ประวัติ" />
+        <span>ประวัติ</span>
+      </button>
+
+      <span class="nav-divider"></span>
+    </nav>
+
+    <script>
+      const navItems = document.querySelectorAll(".bottom-nav .nav-item");
+      navItems.forEach((item) => {
+        item.addEventListener("click", () => {
+          const tab = item.dataset.tab;
+
+          if (tab === "home") {
+            window.location.href = "home.html";
+          } else if (tab === "history") {
+            window.location.href = "history.html";
+          } else if (tab === "settings") {
+          
+          }
+        });
+      });
+    </script>
+    <script>
+  function loadHistory() {
+    const container = document.getElementById("historyContainer");
+    const history = JSON.parse(localStorage.getItem("historyList")) || [];
+
+    if (history.length === 0) {
+      container.innerHTML = "<p style='text-align:center;margin-top:20px;'>ยังไม่มีประวัติการทำรายการ</p>";
+      return;
+    }
+
+    container.innerHTML = history
+      .map(
+        (item) => `
+        <section class="history-section">
+          <div class="history-date">${item.date}  ${item.time}</div>
+          <article class="history-card">
+            <div class="history-icon">
+              <img src="assets/image7.png" alt="เลือด" />
+            </div>
+            <div class="history-text">
+              <div class="history-title">${item.title}</div>
+              <div class="history-subtitle">ให้กับทาง ${item.hospital}</div>
+              <button class="history-link">ดูรายละเอียดเพิ่มเติม</button>
+            </div>
+          </article>
+        </section>
+      `
+      )
+      .join("");
+  }
+
+  loadHistory();
+</script>
+
+  </body>
+</html>

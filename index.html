@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thai ID Authentication</title>
+<style>
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+body {
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+background: linear-gradient(180deg, #1a1a5e 0%, #2d2d7f 100%);
+min-height: 100vh;
+display: flex;
+justify-content: center;
+align-items: center;
+}
+
+.container {
+width: 100%;
+max-width: 420px;
+min-height: 100vh;
+background: linear-gradient(180deg, #1a1a5e 0%, #2d2d7f 100%);
+display: flex;
+flex-direction: column;
+}
+
+/* Screen 1 - Ready Screen */
+.screen-ready {
+display: none;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+flex: 1;
+padding: 40px;
+color: white;
+}
+
+.pulse-circle {
+width: 320px;
+height: 320px;
+background: linear-gradient(135deg, #c94539 0%, #e85d4f 100%);
+border-radius: 50%;
+display: flex;
+justify-content: center;
+align-items: center;
+position: relative;
+margin-bottom: 60px;
+box-shadow: 0 20px 60px rgba(201, 69, 57, 0.4);
+}
+
+.pulse-wave {
+position: absolute;
+width: 150px;
+height: 80px;
+opacity: 0.7;
+}
+
+.wave-line {
+stroke: rgba(255, 255, 255, 0.8);
+stroke-width: 3;
+fill: none;
+}
+
+.sparkle {
+position: absolute;
+top: 20%;
+right: 15%;
+color: white;
+font-size: 32px;
+}
+
+.ready-text {
+font-size: 48px;
+font-weight: 700;
+letter-spacing: 2px;
+text-shadow: 2px 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.enter-system-text {
+font-size: 32px;
+font-weight: 500;
+letter-spacing: 1px;
+text-shadow: 1px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.thai-id-button {
+display: none;
+position: absolute;
+bottom: 40px;
+left: 32px;
+right: 32px;
+background: white;
+border-radius: 16px;
+padding: 20px;
+align-items: center;
+gap: 16px;
+cursor: pointer;
+transition: transform 0.2s;
+box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+.thai-id-button:hover {
+transform: translateY(-2px);
+}
+
+.thai-id-logo {
+width: 60px;
+height: 60px;
+background: #1a1a5e;
+border-radius: 12px;
+display: flex;
+justify-content: center;
+align-items: center;
+color: white;
+font-weight: bold;
+font-size: 14px;
+}
+
+.thai-id-text {
+color: #1a1a5e;
+font-size: 20px;
+font-weight: 500;
+}
+
+/* Screen 2 - PIN Entry */
+.screen-pin {
+display: none;
+flex-direction: column;
+flex: 1;
+background: white;
+padding: 32px;
+}
+
+.pin-header {
+display: flex;
+align-items: center;
+gap: 16px;
+margin-bottom: 40px;
+}
+
+.menu-icon {
+width: 32px;
+height: 32px;
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 3px;
+}
+
+.menu-dot {
+width: 8px;
+height: 8px;
+background: #1a1a5e;
+border-radius: 2px;
+}
+
+.pin-title {
+font-size: 20px;
+color: #1a1a5e;
+font-weight: 400;
+}
+
+.pin-display {
+display: flex;
+gap: 12px;
+justify-content: center;
+margin-bottom: 32px;
+padding-bottom: 16px;
+border-bottom: 3px solid #1a1a5e;
+}
+
+.pin-box {
+width: 48px;
+height: 56px;
+border: 2px solid #6b6b9f;
+border-radius: 12px;
+background: #e8e8f0;
+}
+
+.pin-box.filled {
+background: #1a1a5e;
+}
+
+.numpad {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 16px;
+margin-top: 40px;
+}
+
+.num-button {
+aspect-ratio: 1;
+border: 2px solid #6b6b9f;
+border-radius: 16px;
+background: #e8e8f0;
+font-size: 28px;
+color: #1a1a5e;
+cursor: pointer;
+transition: all 0.2s;
+}
+
+.num-button:hover {
+background: #d8d8e8;
+transform: scale(1.05);
+}
+
+.num-button:active {
+transform: scale(0.95);
+}
+
+.num-button.zero {
+grid-column: 2;
+}
+
+.num-button.delete {
+background: #1a1a5e;
+color: white;
+font-size: 32px;
+font-weight: bold;
+}
+
+.pin-footer {
+margin-top: auto;
+text-align: center;
+padding-top: 32px;
+color: #6b6b9f;
+font-size: 16px;
+}
+
+/* Screen 3 - Confirmation */
+.screen-confirm {
+display: none;
+flex-direction: column;
+background: white;
+flex: 1;
+padding: 32px;
+}
+
+.confirm-header {
+background: #1a1a5e;
+color: white;
+padding: 20px;
+text-align: center;
+font-size: 20px;
+margin: -32px -32px 32px -32px;
+}
+
+.confirm-content {
+flex: 1;
+}
+
+.confirm-title {
+font-size: 22px;
+font-weight: 600;
+color: #1a1a5e;
+margin-bottom: 24px;
+}
+
+.confirm-text {
+font-size: 16px;
+color: #333;
+line-height: 1.6;
+margin-bottom: 24px;
+}
+
+.confirm-list {
+list-style: none;
+padding-left: 0;
+}
+
+.confirm-list li {
+color: #1a1a5e;
+font-size: 16px;
+margin-bottom: 12px;
+padding-left: 24px;
+position: relative;
+}
+
+.confirm-list li::before {
+content: "•";
+color: #4a7cf7;
+font-size: 20px;
+position: absolute;
+left: 0;
+}
+
+.confirm-buttons {
+display: flex;
+flex-direction: column;
+gap: 16px;
+margin-top: auto;
+}
+
+.confirm-checkbox {
+margin-top: 24px;
+padding: 0 16px 24px;
+}
+
+.checkbox-container {
+display: flex;
+align-items: flex-start;
+gap: 12px;
+cursor: pointer;
+position: relative;
+}
+
+.checkbox-container input[type="checkbox"] {
+position: absolute;
+opacity: 0;
+cursor: pointer;
+}
+
+.checkmark {
+width: 24px;
+height: 24px;
+background-color: #e8e8f0;
+border: 2px solid #6b6b9f;
+border-radius: 4px;
+flex-shrink: 0;
+position: relative;
+}
+
+.checkbox-container input:checked ~ .checkmark {
+background-color: #1a1a5e;
+border-color: #1a1a5e;
+}
+
+.checkbox-container input:checked ~ .checkmark::after {
+content: "✓";
+position: absolute;
+color: white;
+font-size: 18px;
+font-weight: bold;
+left: 50%;
+top: 50%;
+transform: translate(-50%, -50%);
+}
+
+.checkbox-text {
+font-size: 14px;
+color: #666;
+line-height: 1.6;
+flex: 1;
+}
+
+.btn {
+padding: 18px;
+border-radius: 8px;
+border: none;
+font-size: 18px;
+cursor: pointer;
+transition: all 0.2s;
+}
+
+.btn-primary {
+background: #1a1a5e;
+color: white;
+}
+
+.btn-primary:hover {
+background: #2d2d7f;
+}
+
+.btn-secondary {
+background: white;
+color: #1a1a5e;
+border: 2px solid #1a1a5e;
+}
+
+.btn-secondary:hover {
+background: #f5f5f5;
+}
+
+.active {
+display: flex !important;
+}
+
+.active .thai-id-button {
+display: flex !important;
+}
+
+/* Screen 4 - Consent */
+.screen-consent {
+display: none;
+flex-direction: column;
+background: white;
+flex: 1;
+}
+
+.consent-header {
+background: #1a1a5e;
+color: white;
+padding: 20px;
+text-align: center;
+font-size: 20px;
+}
+
+.consent-content {
+flex: 1;
+overflow-y: auto;
+padding: 24px;
+}
+
+.consent-section {
+margin-bottom: 24px;
+}
+
+.consent-text {
+font-size: 14px;
+color: #333;
+line-height: 1.8;
+margin-bottom: 16px;
+text-align: left;
+}
+
+.consent-note {
+font-size: 13px;
+color: #666;
+font-style: italic;
+}
+
+.consent-list {
+list-style: none;
+padding-left: 0;
+margin: 16px 0;
+}
+
+.consent-list li {
+color: #333;
+font-size: 14px;
+margin-bottom: 8px;
+padding-left: 24px;
+position: relative;
+line-height: 1.6;
+}
+
+.consent-list li::before {
+content: "•";
+color: #1a1a5e;
+font-size: 18px;
+position: absolute;
+left: 8px;
+}
+
+.consent-footer-box {
+background: #e8e8f0;
+padding: 20px;
+border-radius: 8px;
+display: flex;
+gap: 16px;
+margin: 24px 0;
+}
+
+.consent-icon {
+flex-shrink: 0;
+}
+
+.icon-square {
+width: 48px;
+height: 48px;
+background: #1a1a5e;
+border-radius: 4px;
+}
+
+.consent-footer-text {
+flex: 1;
+}
+
+.consent-footer-text p {
+font-size: 13px;
+color: #333;
+line-height: 1.6;
+margin-bottom: 8px;
+}
+
+.consent-footer-text p:last-child {
+margin-bottom: 0;
+}
+
+.consent-buttons {
+display: flex;
+flex-direction: column;
+gap: 16px;
+padding: 24px;
+background: white;
+border-top: 1px solid #e0e0e0;
+}
+
+.consent-checkbox {
+background: #f5f5f5;
+padding: 16px;
+border-radius: 8px;
+margin: 24px 24px 0 24px;
+}
+
+/* Screen 5 - Qualification */
+.screen-qualification {
+display: none;
+flex-direction: column;
+background: #e8e8f0;
+flex: 1;
+}
+
+.qualification-header {
+background: #1a1a5e;
+color: white;
+padding: 20px;
+text-align: center;
+font-size: 18px;
+font-weight: 500;
+}
+
+.qualification-content {
+flex: 1;
+overflow-y: auto;
+padding: 24px;
+background: white;
+margin: 24px;
+border-radius: 12px;
+}
+
+.qualification-intro {
+margin-bottom: 24px;
+}
+
+.qualification-intro h3 {
+font-size: 16px;
+font-weight: 600;
+color: #333;
+line-height: 1.6;
+}
+
+.qualification-list {
+list-style: none;
+padding-left: 0;
+margin: 0 0 24px 0;
+}
+
+.qualification-list li {
+color: #333;
+font-size: 14px;
+margin-bottom: 16px;
+padding-left: 24px;
+position: relative;
+line-height: 1.7;
+}
+
+.qualification-list li::before {
+content: "•";
+color: #1a1a5e;
+font-size: 18px;
+position: absolute;
+left: 8px;
+font-weight: bold;
+}
+
+.qualification-checkbox {
+background: #f5f5f5;
+padding: 16px;
+border-radius: 8px;
+margin-top: 24px;
+}
+
+.qualification-button {
+padding: 24px;
+background: #e8e8f0;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<!-- Screen 1: Ready -->
+<div class="screen-ready active" id="screen1">
+<div class="pulse-circle">
+<svg class="pulse-wave" viewBox="0 0 150 80">
+<path class="wave-line" d="M 10 40 L 40 40 L 50 20 L 60 60 L 70 40 L 140 40"/>
+</svg>
+<div class="ready-text">พร้อมช่วย</div>
+<span class="sparkle">✦</span>
+</div>
+<div class="enter-system-text">เข้าสู่ระบบ</div>
+<div class="thai-id-button" onclick="showScreen2()">
+<div class="thai-id-logo">ThaiD</div>
+<div class="thai-id-text">ดำเนินการต่อด้วย ThaiID</div>
+</div>
+</div>
+
+<!-- Screen 2: PIN Entry -->
+<div class="screen-pin" id="screen2">
+<div class="pin-header">
+<div class="menu-icon">
+<div class="menu-dot"></div>
+<div class="menu-dot"></div>
+<div class="menu-dot"></div>
+<div class="menu-dot"></div>
+<div class="menu-dot"></div>
+<div class="menu-dot"></div>
+<div class="menu-dot"></div>
+<div class="menu-dot"></div>
+<div class="menu-dot"></div>
+</div>
+<div class="pin-title">ระบุรหัสผ่าน</div>
+</div>
+
+<div class="pin-display" id="pinDisplay">
+<div class="pin-box"></div>
+<div class="pin-box"></div>
+<div class="pin-box"></div>
+<div class="pin-box"></div>
+<div class="pin-box"></div>
+<div class="pin-box"></div>
+</div>
+
+<div class="numpad">
+<button class="num-button" onclick="addPin('1')">1</button>
+<button class="num-button" onclick="addPin('2')">2</button>
+<button class="num-button" onclick="addPin('3')">3</button>
+<button class="num-button" onclick="addPin('4')">4</button>
+<button class="num-button" onclick="addPin('5')">5</button>
+<button class="num-button" onclick="addPin('6')">6</button>
+<button class="num-button" onclick="addPin('7')">7</button>
+<button class="num-button" onclick="addPin('8')">8</button>
+<button class="num-button" onclick="addPin('9')">9</button>
+<button class="num-button zero" onclick="addPin('0')">0</button>
+<button class="num-button delete" onclick="deletePin()">✕</button>
+</div>
+
+<div class="pin-footer">ลืมรหัสผ่าน</div>
+</div>
+
+<!-- Screen 3: Confirmation -->
+<div class="screen-confirm" id="screen3">
+<div class="confirm-header">ยืนยันตัวตน</div>
+
+<div class="confirm-content">
+<div class="confirm-title">ยืนยันตัวตนเข้าสู่ระบบ</div>
+
+<div class="confirm-text">
+ระบบการยืนยันตัวตนสำหรับบุคคลที่<br>
+ประสงค์ใบการบริจาคเลือด
+</div>
+
+<ul class="confirm-list">
+<li>ขอใช้ข้อมูลดังต่อไปนี้</li>
+<li>เลขประจำตัวบัตรประชาชน</li>
+</ul>
+</div>
+
+<div class="confirm-buttons">
+<button class="btn btn-primary" onclick="showScreen4()">ยืนยอบ</button>
+<button class="btn btn-secondary" onclick="showScreen1()">ไม่ยืนยอบ</button>
+</div>
+</div>
+
+<!-- Screen 4: Consent -->
+<div class="screen-consent" id="screen4">
+<div class="consent-header">ความยินยอม</div>
+
+<div class="consent-content">
+<div class="consent-section">
+<p class="consent-text">
+แม่บอยครับ มีข้อมีความ "ความยินยอม" ที่ได้รับการจัดเรียงและแก้ไขให้ถูกต้อง ซึ่งตอนนั้น<br>
+และเป็นภาษาภาษาแก้งบ:<br>
+<strong>- - -</strong><br>
+ความยินยอม
+</p>
+
+<p class="consent-text">
+ข้าพเจ้ายินยอมให้หน่วยงานกรับผิดชอบและบผู้เลิกกขั้น เช่น ศูนย์บริการใลิสเต่อแพ้งค่า
+ลกาการเนิได (ชี้อเเด้งตามกฎหมวดมีฝดับลึกให้เรียบร้อย และที่มตติดบตามชคจบ)
+ทำการเกี่ยะแงอร้งวข ใช หริอเนิติเสอ ย้อยส่งวบบุคคลอยย่ข้าพเว่า ดังเด็นนั:
+</p>
+
+<ul class="consent-list">
+<li>ข้อมูประจำตัว (เช่น ชื่อ เลขบัตรประจำตัวประชาชน วันเกิด)</li>
+<li>ข้อบูลกื่เคียงข้องกับการบริจากโลิตืด (เช่น ประวัติการบริจาก<br>ผลทฑรตรวจกังติตอยโลิตืด กรู้ป่เลิอด)</li>
+<li>และข้อยส่งวบบุคคลอื่นที่เกี่ขวข้อง</li>
+</ul>
+
+<p class="consent-text"><strong>เพื่อวัตถุระสงค์ดังตการ:</strong></p>
+
+<ul class="consent-list">
+<li>พูจจนและยขันยข้ตามยอขยข้าพเจ้า</li>
+<li>ลงกะเปี้อมเข้่าร่วมโธงการกะบริจากโลิตืด</li>
+<li>แจ้งเตึอมกับต้อการบริจากคร์อตอไป้</li>
+<li>ติดต่อใบกรณีใด้คิดสามารถใด้ได้</li>
+<li>บริหารจัตการระบบบริยักโลิตืด</li>
+<li>การส่งต่งวุข้อมูปให้กื่บหน่งงานใบเครืริอข้างที่เกี่ยวข้อง</li>
+</ul>
+
+<p class="consent-text">
+ข้าพเจ้าได้งั้านและรักความเข้าใจรงะเข็ดขุองการขอความยิบยอมข้าพต่น
+ตามที่ระยุในโยนายความเป็นส่วนตัวของหน่งงาน ซึ่งสามารถศึกณาเพิ่มเติมได้ที่:
+https://www.ratchakitcha.soc.go.th/DATA/PDF/2562/A/069/T_0052.PDF
+</p>
+
+<p class="consent-text consent-note">
+*หน่งงานข้น ใด้แก่ หน่งงานที่ข้าพเจ้ากคอทขึ้อมูประสงค์ดะรับผลิอกื่กแผละลรูริมริการ
+การบริหารจัตการยอยุมการบริจากโล้สืดและผลิตผลโลิ้สตืด และแต่งพลิตตขนใม้น ๆ ขึ่งระงวข้ถึด
+[ชื่อกระทงวข/กรมกื่ที่เ่ขั่งขึ้อง และหน่งงานข้ยอย่อเร ๆ (ถ้่ามื)]
+</p>
+</div>
+</div>
+
+<div class="consent-checkbox">
+<label class="checkbox-container">
+<input type="checkbox" id="consentCheck">
+<span class="checkmark"></span>
+<span class="checkbox-text">ข้าพเจ้ายืนยันว่าข้อความข้างต้นเป็นความจริงการยืนยันนี้เป็นการรับรองข้อมูลเบื้องต้นเพื่อความปลอดภัยของผู้บริจาคและผู้รับเลือด</span>
+</label>
+</div>
+
+<div class="consent-buttons">
+<button class="btn btn-primary" onclick="showScreen5()">ยืนยอบ</button>
+<button class="btn btn-secondary" onclick="showScreen3()">ย้อนกลับ</button>
+</div>
+</div>
+
+<!-- Screen 5: Qualification -->
+<div class="screen-qualification" id="screen5">
+<div class="qualification-header">คุณสมบัติและเกณฑ์การบริจาคเลือด</div>
+
+<div class="qualification-content">
+<div class="qualification-intro">
+<h3>โปรดอ่านรายละเอียดต่อไปนี้อย่างรอบคอบ<br>ก่อนทำการยืนยันเพื่อดำเนินการต่อ</h3>
+</div>
+
+<ul class="qualification-list">
+<li>ผู้บริจาคต้องมีอายุระหว่าง 17 – 70 ปี (กรณีอายุต่ำกว่า 18 ปี ต้องได้รับความยินยอมจากผู้ปกครอง และผู้ที่มาบริจาคเป็นครั้งแรกในควรเกินอายุ 60 ปี)</li>
+<li>น้ำหนักตัวไม่น้อยกว่า 45 กิโลกรัม</li>
+<li>งดดื่มเครื่องดื่มที่มีแอลกอฮอล์อย่างน้อย 24 ชั่วโมงก่อนมาบริจาค</li>
+<li>งดสูบบุหรี่ 1 ชั่วโมงก่อนและหลังการบริจาค</li>
+<li>พักผ่อนให้เพียงพอและอยู่ในสภาพร่างกายที่พร้อมก่อนมาบริจาค</li>
+<li>รับประทานอาหารมื้อหลักอย่างน้อย3–4 ชั่วโมงก่อนการบริจาค</li>
+<li>ผู้ที่มีโรคประจำตัวบางชนิดไม่ควรบริจาค เช่น โรคความดันโลหิตสูง โรคเบาหวาน โรคติดเชื้อเอชไอวี (HIV) โรคติดเชื้อเสาวากเชื้อไวรัส โรคมะเร็ง เป็นต้น</li>
+<li>หากมีข้อสงสัยเกี่ยวกับเชื้อในเครื่องโรคประจำตัวกรุณาปรึกษาเจ้าหน้าที่หรือแพทย์ก่อนการบริจาค</li>
+</ul>
+
+<div class="qualification-checkbox">
+<label class="checkbox-container">
+<input type="checkbox" id="qualificationCheck">
+<span class="checkmark"></span>
+<span class="checkbox-text">ข้าพเจ้ายืนยันว่าข้อความข้างต้นเป็นความจริงการยืนยันนี้เป็นการรับรองข้อมูลเบื้องต้นเพื่อความปลอดภัยของผู้บริจาคและผู้รับเลือด</span>
+</label>
+</div>
+</div>
+
+<div class="qualification-button">
+  <button class="btn btn-primary" onclick="submitQualification()">รับทราบและยืนยัน</button>
+</div>
+</div>
+</div>
+
+<script>
+let pin = '';
+
+function showScreen1() {
+document.getElementById('screen1').classList.add('active');
+document.getElementById('screen2').classList.remove('active');
+document.getElementById('screen3').classList.remove('active');
+pin = '';
+updatePinDisplay();
+}
+
+function showScreen2() {
+document.getElementById('screen1').classList.remove('active');
+document.getElementById('screen2').classList.add('active');
+document.getElementById('screen3').classList.remove('active');
+}
+
+function showScreen3() {
+document.getElementById('screen1').classList.remove('active');
+document.getElementById('screen2').classList.remove('active');
+document.getElementById('screen3').classList.add('active');
+document.getElementById('screen4').classList.remove('active');
+}
+
+function showScreen4() {
+document.getElementById('screen1').classList.remove('active');
+document.getElementById('screen2').classList.remove('active');
+document.getElementById('screen3').classList.remove('active');
+document.getElementById('screen4').classList.add('active');
+document.getElementById('screen5').classList.remove('active');
+}
+
+function showScreen5() {
+document.getElementById('screen1').classList.remove('active');
+document.getElementById('screen2').classList.remove('active');
+document.getElementById('screen3').classList.remove('active');
+document.getElementById('screen4').classList.remove('active');
+document.getElementById('screen5').classList.add('active');
+}
+
+function addPin(num) {
+if (pin.length < 6) {
+pin += num;
+updatePinDisplay();
+
+if (pin.length === 6) {
+setTimeout(() => {
+showScreen3();
+}, 300);
+}
+}
+}
+
+function deletePin() {
+if (pin.length > 0) {
+pin = pin.slice(0, -1);
+updatePinDisplay();
+}
+}
+
+function updatePinDisplay() {
+const boxes = document.querySelectorAll('.pin-box');
+boxes.forEach((box, index) => {
+if (index < pin.length) {
+box.classList.add('filled');
+} else {
+box.classList.remove('filled');
+}
+});
+}
+function submitQualification() {
+  // ถ้าจะบันทึกอะไรเพิ่ม ใส่โค้ดบันทึกตรงนี้ได้ เช่น localStorage
+
+  alert('บันทึกสำเร็จ!');
+  window.location.href = 'home.html';
+}
+</script>
+</body>
+</html>

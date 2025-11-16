@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <title>ยืนยันทำการนัด</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+  href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Noto+Sans+Thai:wght@300;400;500;700&display=swap"
+  rel="stylesheet"
+/>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body class="detail-body">
+    <div class="detail-app">
+      <header class="detail-header">
+        <button class="detail-back" id="detailBackBtn">←</button>
+        <span class="detail-title">โรงพยาบาล หมีเนย</span>
+      </header>
+
+      <main class="detail-page">
+        <div class="detail-map-card">
+          <img src="assets/image6.png" alt="แผนที่โรงพยาบาล" />
+        </div>
+
+        <div class="detail-qualification-row">
+          <span class="detail-qualification-text">คุณสมบัติเหมาะสม</span>
+          <span class="detail-id">ID #221</span>
+        </div>
+
+        <section class="detail-info-card">
+          <p><span class="label">ผู้ป่วย :</span> นายทุจๆ ชาลูซ่า</p>
+          <p><span class="label">กรุ๊ปเลือด :</span> ABCD</p>
+          <p><span class="label">เบอร์ติดต่อ :</span> 012-345-6789</p>
+
+          <div class="detail-history-row">
+            <span class="label">ประวัติ</span>
+            <button class="detail-history-btn" type="button">
+              <span class="plus-circle">+</span>
+              <span class="history-text">กดเพื่อดูประวัติผู้ป่วย</span>
+            </button>
+          </div>
+
+          <p class="detail-note">
+            หมายเหตุ : กรุณางดสูบบุหรี่ <span class="hl-red">1 ชม.</span> ก่อนและหลังบริจาค -
+            ไม่ดื่มแอลกอฮอล์ก่อนบริจาค <span class="hl-red">24 ชม.</span>
+            และควรรับประทานอาหารรองท้องอย่างน้อย <span class="hl-red">3 - 4 ชม.</span>
+          </p>
+        </section>
+
+        <button class="detail-confirm-btn" id="detailConfirmBtn">ยืนยัน</button>
+      </main>
+    </div>
+
+    <script>
+      const backBtn = document.getElementById("detailBackBtn");
+      backBtn.addEventListener("click", () => {
+        window.history.back();
+      });
+
+      const confirmBtn = document.getElementById("detailConfirmBtn");
+      confirmBtn.addEventListener("click", () => {
+  // สร้างข้อมูลประวัติใหม่
+  const historyItem = {
+    date: new Date().toLocaleDateString("th-TH", {
+      day: "numeric",
+      month: "long",
+      year: "numeric"
+    }),
+    time: new Date().toLocaleTimeString("th-TH", {
+      hour: "2-digit",
+      minute: "2-digit"
+    }),
+    title: "บริจาคเลือด",
+    hospital: "โรงพยาบาล....",
+  };
+
+  // โหลดข้อมูลเก่า
+  let history = JSON.parse(localStorage.getItem("historyList")) || [];
+
+  // เพิ่มรายการใหม่ไปบนสุด
+  history.unshift(historyItem);
+
+  // เซฟกลับเข้า localStorage
+  localStorage.setItem("historyList", JSON.stringify(history));
+
+  // redirect ไปหน้า history
+  window.location.href = "history.html";
+});
+
+    </script>
+  </body>
+</html>

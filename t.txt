@@ -1,0 +1,31 @@
+<section class="history-section">
+          <div class="history-date">22 กันยายน พ.ศ. 2568&nbsp;&nbsp;14:00</div>
+          <article class="history-card">
+            <div class="history-icon">
+              <img src="assets/image7.png" alt="บริจาคเลือด" />
+            </div>
+            <div class="history-text">
+              <div class="history-title">บริจาคเลือด</div>
+              <div class="history-subtitle">
+                ให้กับทางโรงพยาบาล Latency Flux
+              </div>
+              <button class="history-link">ดูรายละเอียดเพิ่มเติม</button>
+            </div>
+          </article>
+        </section>
+
+        <section class="history-section">
+          <div class="history-date">14 มีนาคม พ.ศ. 2568&nbsp;&nbsp;16:00</div>
+          <article class="history-card">
+            <div class="history-icon">
+              <img src="assets/image7.png" alt="บริจาคเลือด" />
+            </div>
+            <div class="history-text">
+              <div class="history-title">บริจาคเลือด</div>
+              <div class="history-subtitle">
+                ให้กับทางโรงพยาบาล Latency Flux
+              </div>
+              <button class="history-link">ดูรายละเอียดเพิ่มเติม</button>
+            </div>
+          </article>
+        </section>

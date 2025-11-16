@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <title>พร้อมช่วย</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <link
+  href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Noto+Sans+Thai:wght@300;400;500;700&display=swap"
+  rel="stylesheet"
+/>
+
+
+  </head>
+
+  <body>
+    <div class="app">
+
+      <header class="app-header">
+        <h1 class="app-title">พร้อมช่วย</h1>
+        <button class="profile-button">
+          <img src="assets/image.png" alt="โปรไฟล์" />
+        </button>
+      </header>
+
+      <section class="summary-bar">
+        <span>รายการขอรับเลือดทั้งหมด</span>
+      </section>
+
+
+      <main class="content">
+        <section id="requestList" class="request-list"></section>
+      </main>
+    </div>
+
+    <nav class="bottom-nav">
+      <span class="nav-divider"></span>
+
+      <button class="nav-item" data-tab="settings">
+        <img src="assets/image2.png" alt="ตั้งค่า" />
+        <span>ตั้งค่า</span>
+      </button>
+
+      <span class="nav-divider"></span>
+
+      <button class="nav-item active" data-tab="home">
+        <img src="assets/image4.png" alt="หน้าหลัก" />
+        <span>หน้าหลัก</span>
+      </button>
+
+      <span class="nav-divider"></span>
+
+      <button class="nav-item" data-tab="history">
+        <img src="assets/image5.png" alt="ประวัติ" />
+        <span>ประวัติ</span>
+      </button>
+
+      <span class="nav-divider"></span>
+    </nav>
+
+<div class="modal-overlay" id="modalStep1">
+  <div class="modal-dialog">
+    <div class="modal-header">คุณสมบัติของผู้บริจาค</div>
+    <div class="modal-body">
+      <div class="condition-box">
+        <ul class="condition-list">
+          <li>
+            อายุ <span class="hl-red">17 - 70 ปี</span>
+            <span class="hl-red">**</span> หากอายุต่ำกว่า
+            18 ควรได้รับความยินยอมจากผู้ปกครองและครั้งแรกไม่ควรเกิน
+            <span class="hl-red">60 ปี</span>
+          </li>
+          <li>ไม่ดื่มแอลกอฮอล์ก่อนบริจาค <span class="hl-red">24 ชม.</span></li>
+          <li>งดสูบบุหรี่ <span class="hl-red">1 ชม.</span> ก่อนและหลังบริจาค</li>
+          <li>
+            ควรรับประทานอาหารรองท้องอย่างน้อย
+            <span class="hl-red">3 - 4 ชม.</span>
+          </li>
+          <li>
+            โรคที่ไม่ควรบริจาค เช่น
+            <span class="hl-red"
+              >โรคความดันโลหิตสูง / โรคเบาหวาน / โรค HIV /
+              โรคไวรัสตับอักเสบ / โรคมะเร็ง</span
+            >
+          </li>
+        </ul>
+      </div>
+
+      <button class="modal-btn" id="modalStep1Next">ถัดไป</button>
+    </div>
+  </div>
+</div>
+
+
+    <div class="modal-overlay" id="modalStep2">
+      <div class="modal-dialog">
+        <div class="modal-header">คุณสมบัติของผู้บริจาค</div>
+        <div class="modal-body modal-body-center">
+          <p class="qualified-text">คุณสมบัติเหมาะสม</p>
+          <p>กรุณากดยืนยันเพื่อไปหน้าต่อไป</p>
+          <button class="modal-btn" id="modalStep2Confirm">ยืนยัน</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const requests = [
+        {
+          hospital: "โรงพยาบาล หมีเนย",
+          patientName: "นาย สมชาย ชายแท้",
+          bloodGroup: "O+",
+          addressLine1: "130/8 ถ. ดอนทราย ตำบลในเมือง",
+          addressLine2: "อำเภอบางบอนราบราชธานี นครราชสีมา",
+          postcode: "30000",
+          timeLabel: "ด่วนขอเลือด 14 / 11 / 2025 - 14:00 น.",
+        },
+        {
+          hospital: "โรงพยาบาล หมีเนย",
+          patientName: "นาย สมชาย ชายแท้",
+          bloodGroup: "O+",
+          addressLine1: "130/8 ถ. ดอนทราย ตำบลในเมือง",
+          addressLine2: "อำเภอบางบอนราบราชธานี นครราชสีมา",
+          postcode: "30000",
+          timeLabel: "ด่วนขอเลือด 14 / 11 / 2025 - 14:00 น.",
+        },
+        {
+          hospital: "โรงพยาบาล หมีเนย",
+          patientName: "นาย สมชาย ชายแท้",
+          bloodGroup: "O+",
+          addressLine1: "130/8 ถ. ดอนทราย ตำบลในเมือง",
+          addressLine2: "อำเภอบางบอนราบราชธานี นครราชสีมา",
+          postcode: "30000",
+          timeLabel: "ด่วนขอเลือด 14 / 11 / 2025 - 14:00 น.",
+        },
+        {
+          hospital: "โรงพยาบาล หมีเนย",
+          patientName: "นาย สมชาย ชายแท้",
+          bloodGroup: "O+",
+          addressLine1: "130/8 ถ. ดอนทราย ตำบลในเมือง",
+          addressLine2: "อำเภอบางบอนราบราชธานี นครราชสีมา",
+          postcode: "30000",
+          timeLabel: "ด่วนขอเลือด 14 / 11 / 2025 - 14:00 น.",
+        },
+      ];
+
+      const requestListEl = document.getElementById("requestList");
+
+      function createRequestCard(data) {
+        const card = document.createElement("article");
+        card.className = "request-card";
+
+        card.innerHTML = `
+          <header class="card-header">
+            <h2 class="hospital-name">${data.hospital}</h2>
+          </header>
+
+          <div class="card-body">
+            <div class="card-top-row">
+              <div class="pill pill-patient">
+                ผู้ป่วย : ${data.patientName}
+              </div>
+              <div class="pill pill-blood">
+                ต้องการเลือดกรุ๊ป : ${data.bloodGroup}
+              </div>
+            </div>
+
+            <div class="card-location-row">
+              <div class="location-icon">
+                <img src="assets/image3.png" alt="ตำแหน่ง" />
+              </div>
+              <div class="location-text">
+                <div>${data.addressLine1}</div>
+                <div>${data.addressLine2}</div>
+                <div>${data.postcode}</div>
+              </div>
+            </div>
+
+            <footer class="card-footer">
+              <div class="time-pill">( ${data.timeLabel} )</div>
+            </footer>
+          </div>
+        `;
+
+        return card;
+      }
+
+      requests.forEach((req) => {
+        requestListEl.appendChild(createRequestCard(req));
+      });
+
+      // navbar redirect
+      const navItems = document.querySelectorAll(".bottom-nav .nav-item");
+      navItems.forEach((item) => {
+        item.addEventListener("click", () => {
+          const tab = item.dataset.tab;
+
+          if (tab === "home") {
+            window.location.href = "home.html";
+          } else if (tab === "history") {
+            window.location.href = "history.html";
+          } else if (tab === "settings") {
+            // window.location.href = "settings.html";
+          }
+        });
+      });
+
+      // modals flow
+      const cards = document.querySelectorAll(".request-card");
+      const modalStep1 = document.getElementById("modalStep1");
+      const modalStep2 = document.getElementById("modalStep2");
+      const btnNext = document.getElementById("modalStep1Next");
+      const btnConfirm = document.getElementById("modalStep2Confirm");
+
+      cards.forEach((card) => {
+        card.addEventListener("click", () => {
+          modalStep1.classList.add("show");
+          document.body.classList.add("modal-open");
+        });
+      });
+
+      btnNext.addEventListener("click", () => {
+        modalStep1.classList.remove("show");
+        modalStep2.classList.add("show");
+      });
+
+      btnConfirm.addEventListener("click", () => {
+        // เปลี่ยนชื่อไฟล์ได้ตามหน้าปลายทางจริง
+        window.location.href = "detail.html";
+      });
+
+      [modalStep1, modalStep2].forEach((modal) => {
+        modal.addEventListener("click", (e) => {
+          if (e.target === modal) {
+            modal.classList.remove("show");
+            modalStep1.classList.remove("show");
+            modalStep2.classList.remove("show");
+            document.body.classList.remove("modal-open");
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
